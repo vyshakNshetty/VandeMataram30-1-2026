@@ -1,0 +1,57 @@
+/* CoreActivitiesSection.css */
+
+/* Base styles for paragraphs within cards */
+.CoreActivitiesSection p.text-base.leading-relaxed {
+  font-size: 1rem; /* Adjust if your base font size is different */
+  line-height: 1.625; /* Adjust if your leading-relaxed is different */
+  margin-bottom: 0; /* Ensures consistent spacing when clamping */
+}
+
+
+/*
+  Custom CSS for line-clamping:
+  This provides a multi-line ellipsis effect for `line-clamp-4`.
+  It ensures compatibility across browsers, especially older ones or
+  if the Tailwind @tailwindcss/line-clamp plugin isn't active.
+*/
+.line-clamp-4 {
+  /* WebKit-specific properties for Chrome, Safari, new Edge, Opera */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4; /* Limit to 4 lines, MUST match LINE_CLAMP_LIMIT in JS */
+
+  /* Standard properties for Firefox and fallback */
+  overflow: hidden;
+  text-overflow: ellipsis; /* Ensures ellipsis for single line fallback */
+
+  /* IMPORTANT: Fixed height for consistent visual truncation.
+     Calculate this precisely based on your font-size and line-height.
+     Example for text-base (16px) and leading-relaxed (1.625 line-height):
+     Line height = 16px * 1.625 = 26px.
+     For 4 lines: 4 * 26px = 104px. So, height: 104px;
+  */
+  height: 104px; /* ADJUST THIS VALUE TO FIT YOUR 4 LINES PERFECTLY */
+
+  /* Transition for smooth expand/collapse.
+     Height transition works when the 'is-expanded' class toggles height. */
+  transition: height 0.4s ease-in-out, opacity 0.4s ease-in-out;
+}
+
+/* Styles for when the description is fully expanded */
+.is-expanded {
+  height: auto; /* Allow full content height */
+  -webkit-line-clamp: unset; /* Remove WebKit line clamping */
+  display: block; /* Revert display if -webkit-box changes it */
+  text-overflow: clip; /* No ellipsis when fully expanded */
+  overflow: visible; /* Ensure all content is visible */
+}
+
+/* If you need a single-line fallback or specific custom behavior for very old browsers */
+/*
+.line-clamp-fallback {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  height: 1.625rem; // For a single line
+}
+*/
